@@ -77,19 +77,34 @@ export function Booking() {
 
   const selectedDate = useWatch({ control: form.control, name: "date" });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      console.log("Booking Values:", values);
-      toast.success("Booking Confirmed!", {
-        description: `We've sent a confirmation to ${
-          values.email
-        }. See you on ${format(values.date, "PPP")} at ${values.time}.`,
+
+    try {
+      const response = await fetch("/api/booking", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
       });
-      setIsLoading(false);
+
+      if (!response.ok) {
+        throw new Error("Failed to submit booking");
+      }
+
+      toast.success("Booking Confirmed!", {
+        description: `We've sent a confirmation to ${values.email}.`,
+      });
       form.reset();
-    }, 1500);
+    } catch (error) {
+      console.error(error);
+      toast.error("Submission Failed", {
+        description: "Please try again or contact us directly.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
