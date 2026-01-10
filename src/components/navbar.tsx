@@ -125,6 +125,20 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent side="right">
               <div className="flex flex-col gap-4 mt-8">
+                <div className="flex items-center gap-2 pb-4 border-b border-border/40">
+                  <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+                    <UserIcon className="h-6 w-6 text-muted-foreground" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-semibold">Account</span>
+                    {user && (
+                      <span className="text-xs text-muted-foreground truncate max-w-[150px]">
+                        {user.email}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
@@ -135,8 +149,35 @@ export function Navbar() {
                     {item.name}
                   </Link>
                 ))}
-                <div className="mt-4">
-                  <Button className="w-full" asChild>
+
+                <div className="flex flex-col gap-2 pt-4 mt-auto">
+                  {user ? (
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start"
+                      onClick={() => {
+                        handleSignOut();
+                        setIsOpen(false);
+                      }}
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Log out
+                    </Button>
+                  ) : (
+                    <>
+                      <Button variant="outline" className="w-full" asChild>
+                        <Link href="/login" onClick={() => setIsOpen(false)}>
+                          Login
+                        </Link>
+                      </Button>
+                      <Button className="w-full" asChild>
+                        <Link href="/signup" onClick={() => setIsOpen(false)}>
+                          Create Account
+                        </Link>
+                      </Button>
+                    </>
+                  )}
+                  <Button className="w-full mt-2" asChild>
                     <Link href="#book" onClick={() => setIsOpen(false)}>
                       Book Now
                     </Link>
