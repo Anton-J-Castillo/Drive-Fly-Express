@@ -52,14 +52,14 @@ export function Navbar() {
       <div className="container flex h-16 max-w-screen-2xl items-center justify-between px-4 md:px-8">
         <Link href="/" className="flex items-center space-x-2">
           <Image
-            src="/logo2.jpg"
-            alt="Drive-Fly Express Logo"
+            src="/autologo.png"
+            alt="Temecula Auto Detailing Logo"
             width={40}
             height={40}
             className="w-10 h-10 rounded-full"
           />
           <span className="font-bold text-xl tracking-tight hidden sm:inline-block">
-            Drive-Fly Express
+            Temecula Auto Detailing
           </span>
         </Link>
 

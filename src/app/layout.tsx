@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 const outfit = Outfit({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Drive-Fly Express",
+  title: "Temecula Auto Detailing",
   description: "Premium Auto Services: Detail, Oil Change, Brake Change",
   icons: {
-    icon: "/logo2.jpg",
-    shortcut: "/logo2.jpg",
-    apple: "/logo2.jpg",
+    icon: "/autologo.png",
+    shortcut: "/autologo.png",
+    apple: "/autologo.png",
   },
 };
 

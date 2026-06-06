@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { format } from "date-fns";
-import { CalendarIcon, Loader2 } from "lucide-react";
+import { CalendarIcon, Loader2, User, CarFront, CalendarDays, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -19,6 +19,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Popover,
   PopoverContent,
@@ -46,10 +47,23 @@ const formSchema = z.object({
   service: z.string().min(1, {
     message: "Please select a service.",
   }),
+  vehicleMake: z.string().min(1, {
+    message: "Vehicle make is required.",
+  }),
+  vehicleModel: z.string().min(1, {
+    message: "Vehicle model is required.",
+  }),
+  vehicleYear: z.string().regex(/^\d{4}$/, {
+    message: "Please enter a valid 4-digit year.",
+  }),
+  vehicleType: z.string().min(1, {
+    message: "Please select your vehicle type.",
+  }),
   date: z.date(),
   time: z.string().min(1, {
     message: "A time slot is required.",
   }),
+  notes: z.string().optional(),
 });
 
 // Mock available time slots
@@ -72,6 +86,12 @@ export function Booking() {
       name: "",
       email: "",
       phone: "",
+      service: "",
+      vehicleMake: "",
+      vehicleModel: "",
+      vehicleYear: "",
+      vehicleType: "",
+      notes: "",
     },
   });
 
@@ -108,55 +128,297 @@ export function Booking() {
   }
 
   return (
-    <section id="book" className="py-20 px-4 md:px-8">
-      <div className="container max-w-lg mx-auto border rounded-xl p-8 shadow-sm bg-card">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold tracking-tight">
+    <section id="book" className="py-20 px-4 md:px-8 bg-muted/20">
+      <div className="container max-w-2xl mx-auto border rounded-2xl p-6 md:p-10 shadow-lg bg-card transition-all border-primary/15">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Book Your Service
           </h2>
-          <p className="text-muted-foreground mt-2">
-            Select a service and time. We&apos;ll handle the rest.
+          <p className="text-muted-foreground mt-2 max-w-md mx-auto">
+            Provide your vehicle specifics and pick a slot. We&apos;ll get back to you with confirmation.
           </p>
         </div>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Full Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="John Doe" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            
+            {/* SECTION 1: Contact Information */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 pb-2 border-b border-border/50">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                  <User className="w-4 h-4" />
+                </div>
+                <h3 className="font-bold text-lg">Contact Information</h3>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
-                name="email"
+                name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>Full Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="john@example.com" {...field} />
+                      <Input placeholder="John Doe" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email Address</FormLabel>
+                      <FormControl>
+                        <Input placeholder="john@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Phone Number</FormLabel>
+                      <FormControl>
+                        <Input placeholder="(555) 000-0000" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* SECTION 2: Vehicle Details */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 pb-2 border-b border-border/50">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                  <CarFront className="w-4 h-4" />
+                </div>
+                <h3 className="font-bold text-lg">Vehicle Specifics</h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="vehicleMake"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Make</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Toyota" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="vehicleModel"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Model</FormLabel>
+                      <FormControl>
+                        <Input placeholder="RAV4" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="vehicleYear"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Year</FormLabel>
+                      <FormControl>
+                        <Input placeholder="2022" maxLength={4} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               <FormField
                 control={form.control}
-                name="phone"
+                name="vehicleType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone Number</FormLabel>
+                    <FormLabel>Vehicle Size / Type</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      value={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select vehicle class (for pricing)" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="regular">Regular (Sedan, Coupe, Hatchback - $100 detail)</SelectItem>
+                        <SelectItem value="suv">SUV (Crossover, Mid-size SUV - $130 detail)</SelectItem>
+                        <SelectItem value="truck">Truck / Large SUV / Van - $150 detail</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* SECTION 3: Service & Scheduling */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 pb-2 border-b border-border/50">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                  <CalendarDays className="w-4 h-4" />
+                </div>
+                <h3 className="font-bold text-lg">Service & Appointment</h3>
+              </div>
+
+              <FormField
+                control={form.control}
+                name="service"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Service Required</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      value={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a service" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="detail">
+                          Premium Detail (Regular: $100, SUV: $130, Truck: $150)
+                        </SelectItem>
+                        <SelectItem value="oil">
+                          Synthetic Oil Change (From $89)
+                        </SelectItem>
+                        <SelectItem value="brake">
+                          Brake Service (From $199)
+                        </SelectItem>
+                        <SelectItem value="consultation">
+                          General Consultation
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="date"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel className="mb-1">Preferred Date</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={"outline"}
+                              className={cn(
+                                "w-full pl-3 text-left font-normal h-10",
+                                !field.value && "text-muted-foreground"
+                              )}
+                            >
+                              {field.value ? (
+                                format(field.value, "PPP")
+                              ) : (
+                                <span>Pick a date</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                              date < new Date() || date < new Date("1900-01-01")
+                            }
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {selectedDate && (
+                  <FormField
+                    control={form.control}
+                    name="time"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Available Time Slots</FormLabel>
+                        <FormControl>
+                          <div className="grid grid-cols-2 gap-2">
+                            {timeSlots.map((slot) => (
+                              <Button
+                                key={slot}
+                                type="button"
+                                variant={
+                                  field.value === slot ? "default" : "outline"
+                                }
+                                className={cn(
+                                  "text-xs h-9",
+                                  field.value === slot &&
+                                    "ring-1 ring-primary"
+                                )}
+                                onClick={() => field.onChange(slot)}
+                              >
+                                {slot}
+                              </Button>
+                            ))}
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* SECTION 4: Notes */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 pb-2 border-b border-border/50">
+                <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
+                  <MessageSquare className="w-4 h-4" />
+                </div>
+                <h3 className="font-bold text-lg">Special Notes</h3>
+              </div>
+
+              <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Additional Requests / Comments (Optional)</FormLabel>
                     <FormControl>
-                      <Input placeholder="(555) 000-0000" {...field} />
+                      <Textarea
+                        placeholder="Tell us about special conditions (e.g. heavy pet hair, specific engine model, or drop-off location preference)"
+                        className="resize-none min-h-[100px]"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -164,127 +426,16 @@ export function Booking() {
               />
             </div>
 
-            <FormField
-              control={form.control}
-              name="service"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Service Required</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select a service" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="detail">
-                        Premium Detail (From $150)
-                      </SelectItem>
-                      <SelectItem value="oil">
-                        Synthetic Oil Change (From $89)
-                      </SelectItem>
-                      <SelectItem value="brake">
-                        Brake Service (From $199)
-                      </SelectItem>
-                      <SelectItem value="consultation">
-                        General Consultation
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="date"
-              render={({ field }) => (
-                <FormItem className="flex flex-col">
-                  <FormLabel>Date</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant={"outline"}
-                          className={cn(
-                            "w-full pl-3 text-left font-normal",
-                            !field.value && "text-muted-foreground"
-                          )}
-                        >
-                          {field.value ? (
-                            format(field.value, "PPP")
-                          ) : (
-                            <span>Pick a date</span>
-                          )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={(date) =>
-                          date < new Date() || date < new Date("1900-01-01")
-                        }
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {selectedDate && (
-              <FormField
-                control={form.control}
-                name="time"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Available Time Slots</FormLabel>
-                    <FormControl>
-                      <div className="grid grid-cols-3 gap-2">
-                        {timeSlots.map((slot) => (
-                          <Button
-                            key={slot}
-                            type="button"
-                            variant={
-                              field.value === slot ? "default" : "outline"
-                            }
-                            className={cn(
-                              "text-xs",
-                              field.value === slot &&
-                                "ring-2 ring-primary ring-offset-2"
-                            )}
-                            onClick={() => field.onChange(slot)}
-                          >
-                            {slot}
-                          </Button>
-                        ))}
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-
             <Button
               type="submit"
-              className="w-full"
+              className="w-full h-12 text-base font-semibold shadow-md transition-all hover:scale-[1.01]"
               size="lg"
               disabled={isLoading}
             >
               {isLoading ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
               ) : (
-                "Confirm Booking"
+                "Confirm Booking Appointment"
               )}
             </Button>
           </form>

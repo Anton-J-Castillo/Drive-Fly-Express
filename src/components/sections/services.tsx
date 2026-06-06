@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Sparkles, Droplet, Disc, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 const services = [
   {
@@ -16,7 +17,9 @@ const services = [
     description:
       "Complete interior and exterior rejuvenation. We bring back that showroom shine with our multi-stage process.",
     icon: Sparkles,
-    price: "From $150",
+    price: "From $100",
+    href: "#book",
+    learnMoreHref: "/detailing",
   },
   {
     title: "Synthetic Oil Change",
@@ -24,6 +27,7 @@ const services = [
       "High-performance synthetic oil replacement including filter change and multi-point safety inspection.",
     icon: Droplet,
     price: "From $89",
+    href: "#book",
   },
   {
     title: "Brake Service",
@@ -31,6 +35,7 @@ const services = [
       "Expert brake pad replacement and rotor resurfacing or replacement. Ensure your safety with our precision service.",
     icon: Disc,
     price: "From $199",
+    href: "#book",
   },
 ];
 
@@ -51,28 +56,44 @@ export function Services() {
           {services.map((service) => (
             <Card
               key={service.title}
-              className="group hover:shadow-lg transition-all border-primary/10 hover:border-primary/30"
+              className="group hover:shadow-lg transition-all border-primary/10 hover:border-primary/30 flex flex-col justify-between"
             >
-              <CardHeader>
-                <div className="mb-4 h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <service.icon className="h-6 w-6" />
-                </div>
-                <CardTitle className="text-2xl">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <CardDescription className="text-base">
-                  {service.description}
-                </CardDescription>
-                <div className="font-semibold text-lg">{service.price}</div>
-              </CardContent>
-              <CardFooter>
+              <div>
+                <CardHeader>
+                  <div className="mb-4 h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <service.icon className="h-6 w-6" />
+                  </div>
+                  <CardTitle className="text-2xl">{service.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <CardDescription className="text-base">
+                    {service.description}
+                  </CardDescription>
+                  <div className="font-semibold text-lg">{service.price}</div>
+                </CardContent>
+              </div>
+              <CardFooter className="flex gap-2 pt-0">
+                {service.learnMoreHref && (
+                  <Button
+                    className="flex-1"
+                    variant="outline"
+                    asChild
+                  >
+                    <Link href={service.learnMoreHref}>
+                      Learn More
+                    </Link>
+                  </Button>
+                )}
                 <Button
-                  className="w-full group-hover:translate-x-1 transition-transform"
-                  variant="ghost"
+                  className={cn(
+                    "group-hover:translate-x-1 transition-transform",
+                    service.learnMoreHref ? "flex-1" : "w-full"
+                  )}
+                  variant={service.learnMoreHref ? "default" : "ghost"}
                   asChild
                 >
                   <Link
-                    href="#book"
+                    href={service.href}
                     className="w-full flex justify-between items-center"
                   >
                     Book Now <ArrowRight className="h-4 w-4 ml-2" />

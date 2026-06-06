@@ -66,35 +66,44 @@ export function Reviews() {
   // Fetch Reviews
   useEffect(() => {
     const fetchReviews = async () => {
-      const { data, error } = await supabase
-        .from("reviews")
-        .select("*")
-        .order("created_at", { ascending: false });
+      try {
+        const { data, error } = await supabase
+          .from("reviews")
+          .select("*")
+          .order("created_at", { ascending: false });
 
-      if (error) {
-        console.error("Error fetching reviews:", error.message, error.details);
-        toast.error("Failed to load reviews");
-      } else if (data) {
-        const mappedReviews = data.map(
-          (r: {
-            id: number;
-            name: string;
-            rating: number;
-            text: string;
-            created_at: string;
-            image_url?: string;
-          }) => ({
-            id: r.id,
-            name: r.name,
-            rating: r.rating,
-            date: new Date(r.created_at).toLocaleDateString(),
-            text: r.text,
-            img:
-              r.image_url ||
-              `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.name}`,
-          })
-        );
-        setReviews(mappedReviews);
+        if (error) {
+          console.error("Error fetching reviews:", error.message, error.details);
+          toast.error("Failed to load reviews", {
+            description: "If this error persists, please ensure your Supabase database is active and unpaused in your dashboard.",
+          });
+        } else if (data) {
+          const mappedReviews = data.map(
+            (r: {
+              id: number;
+              name: string;
+              rating: number;
+              text: string;
+              created_at: string;
+              image_url?: string;
+            }) => ({
+              id: r.id,
+              name: r.name,
+              rating: r.rating,
+              date: new Date(r.created_at).toLocaleDateString(),
+              text: r.text,
+              img:
+                r.image_url ||
+                `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.name}`,
+            })
+          );
+          setReviews(mappedReviews);
+        }
+      } catch (err) {
+        console.error("Fetch reviews exception:", err);
+        toast.error("Failed to load reviews", {
+          description: "Database connection failed. Please ensure your Supabase project is active and unpaused.",
+        });
       }
       setIsLoading(false);
     };
@@ -169,15 +178,25 @@ export function Reviews() {
       return;
     }
 
-    // Insert into Supabase
-    const { error } = await supabase.from("reviews").insert({
-      name: newName,
-      rating: newRating,
-      text: newText,
-    });
+    try {
+      // Insert into Supabase
+      const { error } = await supabase.from("reviews").insert({
+        name: newName,
+        rating: newRating,
+        text: newText,
+      });
 
-    if (error) {
-      toast.error("Failed to submit review", { description: error.message });
+      if (error) {
+        toast.error("Failed to submit review", {
+          description: error.message || "Database connection error. If this persists, please ensure your Supabase database is active and unpaused.",
+        });
+        return;
+      }
+    } catch (err) {
+      console.error("Submit review exception:", err);
+      toast.error("Failed to submit review", {
+        description: "Network connection failed. Please ensure your Supabase project is unpaused.",
+      });
       return;
     }
 
@@ -269,7 +288,7 @@ export function Reviews() {
                   <DialogHeader>
                     <DialogTitle>Write a Review</DialogTitle>
                     <DialogDescription>
-                      Share your experience with Drive-Fly Express.
+                      Share your experience with Temecula Auto Detailing.
                     </DialogDescription>
                   </DialogHeader>
                   <form onSubmit={handleSubmit} className="grid gap-4 py-4">
