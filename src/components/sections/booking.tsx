@@ -5,8 +5,11 @@ import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { format } from "date-fns";
 import { CalendarIcon, Loader2, User, CarFront, CalendarDays, MessageSquare } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
+import { motion } from "framer-motion";
+import { supabase } from "@/lib/supabase/client";
+import { User as SupabaseUser } from "@supabase/supabase-js";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -95,6 +98,46 @@ export function Booking() {
     },
   });
 
+  const [user, setUser] = useState<SupabaseUser | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        setUser(session.user);
+        const u = session.user;
+        const username = u.user_metadata?.username;
+        const nameToUse = username || u.email?.split("@")[0] || "";
+        if (!form.getValues("name")) {
+          form.setValue("name", nameToUse);
+        }
+        if (!form.getValues("email")) {
+          form.setValue("email", u.email || "");
+        }
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setUser(session.user);
+        const u = session.user;
+        const username = u.user_metadata?.username;
+        const nameToUse = username || u.email?.split("@")[0] || "";
+        if (!form.getValues("name")) {
+          form.setValue("name", nameToUse);
+        }
+        if (!form.getValues("email")) {
+          form.setValue("email", u.email || "");
+        }
+      } else {
+        setUser(null);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [form]);
+
   const selectedDate = useWatch({ control: form.control, name: "date" });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -129,15 +172,27 @@ export function Booking() {
 
   return (
     <section id="book" className="py-20 px-4 md:px-8 bg-muted/20">
-      <div className="container max-w-2xl mx-auto border rounded-2xl p-6 md:p-10 shadow-lg bg-card transition-all border-primary/15">
-        <div className="text-center mb-10">
+      <motion.div
+        className="container max-w-2xl mx-auto border rounded-2xl p-6 md:p-10 shadow-lg bg-card transition-all border-primary/15"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <motion.div
+          className="text-center mb-10"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Book Your Service
           </h2>
           <p className="text-muted-foreground mt-2 max-w-md mx-auto">
             Provide your vehicle specifics and pick a slot. We&apos;ll get back to you with confirmation.
           </p>
-        </div>
+        </motion.div>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -440,7 +495,7 @@ export function Booking() {
             </Button>
           </form>
         </Form>
-      </div>
+      </motion.div>
     </section>
   );
 }

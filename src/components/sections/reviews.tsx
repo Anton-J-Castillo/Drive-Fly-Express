@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Progress } from "@/components/ui/progress";
-import { Star } from "lucide-react";
+import { Star, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -20,6 +20,8 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/lib/supabase/client";
 import { User } from "@supabase/supabase-js";
+import { motion } from "framer-motion";
+import { AnimatedSection } from "@/components/animated-section";
 
 interface Review {
   id: number;
@@ -28,6 +30,7 @@ interface Review {
   date: string;
   text: string;
   img?: string;
+  isVerified?: boolean;
 }
 
 export function Reviews() {
@@ -86,6 +89,7 @@ export function Reviews() {
               text: string;
               created_at: string;
               image_url?: string;
+              user_id?: string;
             }) => ({
               id: r.id,
               name: r.name,
@@ -94,7 +98,8 @@ export function Reviews() {
               text: r.text,
               img:
                 r.image_url ||
-                `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.name}`,
+                `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(r.name)}`,
+              isVerified: !!r.user_id,
             })
           );
           setReviews(mappedReviews);
@@ -123,6 +128,7 @@ export function Reviews() {
             text: string;
             created_at: string;
             image_url?: string;
+            user_id?: string;
           };
           setReviews((prev) => [
             {
@@ -133,7 +139,8 @@ export function Reviews() {
               text: newReview.text,
               img:
                 newReview.image_url ||
-                `https://api.dicebear.com/7.x/avataaars/svg?seed=${newReview.name}`,
+                `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(newReview.name)}`,
+              isVerified: !!newReview.user_id,
             },
             ...prev,
           ]);
@@ -180,11 +187,22 @@ export function Reviews() {
 
     try {
       // Insert into Supabase
-      const { error } = await supabase.from("reviews").insert({
+      const insertData: {
+        name: string;
+        rating: number;
+        text: string;
+        user_id?: string;
+      } = {
         name: newName,
         rating: newRating,
         text: newText,
-      });
+      };
+
+      if (user) {
+        insertData.user_id = user.id;
+      }
+
+      const { error } = await supabase.from("reviews").insert(insertData);
 
       if (error) {
         toast.error("Failed to submit review", {
@@ -214,11 +232,19 @@ export function Reviews() {
   return (
     <section id="reviews" className="py-20 px-4 md:px-8 bg-muted/30">
       <div className="container max-w-screen-2xl mx-auto">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-12 text-center">
-          Customer Reviews
-        </h2>
+        <AnimatedSection className="mb-12 text-center">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Customer Reviews
+          </h2>
+        </AnimatedSection>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <motion.div
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
           {/* Summary Column */}
           <div className="lg:col-span-4 space-y-8">
             <div className="space-y-2">
@@ -292,6 +318,17 @@ export function Reviews() {
                     </DialogDescription>
                   </DialogHeader>
                   <form onSubmit={handleSubmit} className="grid gap-4 py-4">
+                    {/* Live Avatar Preview */}
+                    <div className="flex flex-col items-center justify-center gap-2 pb-2">
+                      <Avatar className="h-16 w-16 border-2 border-primary/20 shadow-md">
+                        <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(newName.trim() || "Guest")}`} />
+                        <AvatarFallback>{(newName.trim() || "G")[0]}</AvatarFallback>
+                      </Avatar>
+                      <p className="text-xs font-medium text-muted-foreground">
+                        Your Generated Profile Preview
+                      </p>
+                    </div>
+
                     <div className="flex justify-center gap-1 text-yellow-500 mb-2">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <Star
@@ -383,9 +420,12 @@ export function Reviews() {
                           />
                         ))}
                       </div>
-                      <span className="font-bold text-sm tracking-wide">
-                        Verified Purchase
-                      </span>
+                      {review.isVerified && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          Verified User
+                        </span>
+                      )}
                     </div>
                     <div className="text-xs text-muted-foreground">
                       Reviewed {review.date}
@@ -402,7 +442,7 @@ export function Reviews() {
               )}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
