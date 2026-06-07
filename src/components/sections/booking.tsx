@@ -214,7 +214,7 @@ export function Booking() {
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            
+
             {/* SECTION 1: Contact Information */}
             <div className="space-y-4">
               <div className="flex items-center gap-2 pb-2 border-b border-border/50">
@@ -376,12 +376,6 @@ export function Booking() {
                         <SelectItem value="detail">
                           Premium Detail (Regular: $100, SUV: $130, Truck: $150)
                         </SelectItem>
-                        <SelectItem value="oil">
-                          Synthetic Oil Change (From $89)
-                        </SelectItem>
-                        <SelectItem value="brake">
-                          Brake Service (From $199)
-                        </SelectItem>
                         <SelectItem value="consultation">
                           General Consultation
                         </SelectItem>
@@ -454,7 +448,7 @@ export function Booking() {
                                 className={cn(
                                   "text-xs h-9",
                                   field.value === slot &&
-                                    "ring-1 ring-primary"
+                                  "ring-1 ring-primary"
                                 )}
                                 onClick={() => field.onChange(slot)}
                               >

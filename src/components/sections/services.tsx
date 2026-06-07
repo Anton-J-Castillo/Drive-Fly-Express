@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Droplet, Disc, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -27,26 +27,6 @@ const services = [
     badge: "Most Popular",
     iconGradient: "from-primary/20 to-blue-500/10",
     iconColor: "text-primary",
-  },
-  {
-    title: "Synthetic Oil Change",
-    description:
-      "High-performance synthetic oil replacement including filter change and multi-point safety inspection.",
-    icon: Droplet,
-    price: "From $89",
-    href: "#book",
-    iconGradient: "from-emerald-500/15 to-teal-500/10",
-    iconColor: "text-emerald-500",
-  },
-  {
-    title: "Brake Service",
-    description:
-      "Expert brake pad replacement and rotor resurfacing or replacement. Ensure your safety with our precision service.",
-    icon: Disc,
-    price: "From $199",
-    href: "#book",
-    iconGradient: "from-orange-500/15 to-red-500/10",
-    iconColor: "text-orange-500",
   },
 ];
 
@@ -74,7 +54,14 @@ export function Services() {
         </AnimatedSection>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className={cn(
+            "grid gap-8",
+            services.length === 1
+              ? "grid-cols-1 max-w-md mx-auto"
+              : services.length === 2
+              ? "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          )}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"

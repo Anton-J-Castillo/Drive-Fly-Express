@@ -10,7 +10,7 @@ const outfit = Outfit({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Temecula Auto Detailing",
-  description: "Premium Auto Services: Detail, Oil Change, Brake Change",
+  description: "Premium Auto Services: Detail",
   icons: {
     icon: "/autologo.png",
     shortcut: "/autologo.png",
