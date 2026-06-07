@@ -389,55 +389,85 @@ export function Reviews() {
               )}
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-4">
               {isLoading ? (
-                <div className="text-center py-12 text-muted-foreground animate-pulse">
-                  Loading reviews...
+                <div className="space-y-4">
+                  {[...Array(3)].map((_, i) => (
+                    <div key={i} className="rounded-xl border border-border/50 bg-card p-5 space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="h-10 w-10 rounded-full skeleton-shimmer" />
+                        <div className="space-y-1.5 flex-1">
+                          <div className="h-3.5 w-28 rounded skeleton-shimmer" />
+                          <div className="h-3 w-20 rounded skeleton-shimmer" />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="h-3 w-full rounded skeleton-shimmer" />
+                        <div className="h-3 w-4/5 rounded skeleton-shimmer" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ) : filteredReviews.length > 0 ? (
                 filteredReviews.map((review) => (
-                  <div
+                  <motion.div
                     key={review.id}
-                    className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="rounded-xl border border-border/50 bg-card p-5 space-y-3 hover:border-primary/20 hover:shadow-sm transition-all duration-200"
                   >
-                    <div className="flex items-center gap-2">
-                      <Avatar className="h-8 w-8">
+                    <div className="flex items-center gap-3">
+                      <Avatar className="h-10 w-10 ring-2 ring-border/50">
                         <AvatarImage src={review.img} />
-                        <AvatarFallback>{review.name[0]}</AvatarFallback>
+                        <AvatarFallback className="text-sm font-bold">{review.name[0]}</AvatarFallback>
                       </Avatar>
-                      <span className="font-medium text-sm">{review.name}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="flex text-yellow-500">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={cn(
-                              "w-4 h-4 fill-current",
-                              i >= review.rating &&
-                                "text-muted-foreground fill-none"
-                            )}
-                          />
-                        ))}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-semibold text-sm truncate">{review.name}</span>
+                          {review.isVerified && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
+                              <ShieldCheck className="w-3.5 h-3.5" />
+                              Verified User
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          <div className="flex text-yellow-500">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                className={cn(
+                                  "w-3.5 h-3.5 fill-current",
+                                  i >= review.rating && "text-muted-foreground/30 fill-none"
+                                )}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-xs text-muted-foreground">
+                            {review.date}
+                          </span>
+                        </div>
                       </div>
-                      {review.isVerified && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          Verified User
-                        </span>
-                      )}
                     </div>
-                    <div className="text-xs text-muted-foreground">
-                      Reviewed {review.date}
-                    </div>
-                    <p className="text-sm leading-relaxed">{review.text}</p>
-                  </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{review.text}</p>
+                  </motion.div>
                 ))
               ) : (
-                <div className="text-center py-12 text-muted-foreground">
-                  {totalReviews === 0
-                    ? "No reviews yet. Be the first to leave one!"
-                    : "No reviews found for this filter."}
+                <div className="flex flex-col items-center justify-center py-16 gap-3 text-center">
+                  <div className="h-14 w-14 rounded-full bg-muted flex items-center justify-center">
+                    <Star className="h-7 w-7 text-muted-foreground/40" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-medium">
+                      {totalReviews === 0 ? "No reviews yet" : "No reviews match this filter"}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {totalReviews === 0
+                        ? "Be the first to share your experience!"
+                        : "Try a different star rating filter."}
+                    </p>
+                  </div>
                 </div>
               )}
             </div>

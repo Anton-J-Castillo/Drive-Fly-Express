@@ -13,20 +13,20 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 
+const sharedFeatures = [
+  "Full Interior Vacuum",
+  "Thorough Interior Clean",
+  "Whole Car Treatment",
+  "Exterior Powerwash",
+];
+
 const pricingOptions = [
   {
     title: "Regular",
     price: "$100",
     description: "Sedans, Coupes, and Small Hatchbacks",
     icon: Car,
-    features: [
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-    ],
+    features: sharedFeatures,
     highlight: false,
   },
   {
@@ -34,14 +34,7 @@ const pricingOptions = [
     price: "$130",
     description: "Crossovers, CUVs, and Mid-size SUVs",
     icon: Compass,
-    features: [
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-    ],
+    features: sharedFeatures,
     highlight: true,
   },
   {
@@ -49,14 +42,7 @@ const pricingOptions = [
     price: "$150",
     description: "Full-Size Trucks, 3-Row SUVs, and Vans",
     icon: Truck,
-    features: [
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-      "Placeholder",
-    ],
+    features: sharedFeatures,
     highlight: false,
   },
 ];

@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { format } from "date-fns";
-import { CalendarIcon, Loader2, User, CarFront, CalendarDays, MessageSquare } from "lucide-react";
+import { CalendarIcon, Loader2, User, CarFront, CalendarDays, MessageSquare, CheckCircle2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
@@ -193,6 +193,24 @@ export function Booking() {
             Provide your vehicle specifics and pick a slot. We&apos;ll get back to you with confirmation.
           </p>
         </motion.div>
+
+        {/* Logged-in user chip */}
+        {user && (
+          <motion.div
+            className="flex items-center gap-2 mb-6 px-4 py-2.5 rounded-xl bg-primary/8 border border-primary/20 text-sm"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+            <span className="text-muted-foreground">
+              Booking as{" "}
+              <span className="font-semibold text-foreground">
+                {user.user_metadata?.username || user.email?.split("@")[0]}
+              </span>
+            </span>
+          </motion.div>
+        )}
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -483,12 +501,15 @@ export function Booking() {
 
             <Button
               type="submit"
-              className="w-full h-12 text-base font-semibold shadow-md transition-all hover:scale-[1.01]"
+              className="w-full h-13 text-base font-bold shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all hover:scale-[1.01] bg-gradient-to-r from-primary to-primary/80"
               size="lg"
               disabled={isLoading}
             >
               {isLoading ? (
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                <>
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                  Processing...
+                </>
               ) : (
                 "Confirm Booking Appointment"
               )}
