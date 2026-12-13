@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌌 Tiny Universe Games
 
-## Getting Started
+**A universe of games, learning, and creativity — all in your browser.**
 
-First, run the development server:
+Tiny Universe Games is a web-based gaming platform featuring a collection of interactive games designed for both entertainment and education.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+From casual games to educational experiences, the platform brings together different types of browser-based games in one accessible place, allowing users to explore, play, and learn without needing to download additional software.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 🎮 Casual Games
+- **Browser-Based Gameplay:** Play games directly through the website.
+- **Interactive Experiences:** A variety of games with different mechanics and objectives.
+- **Easy Accessibility:** Explore and play without installing additional applications.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 📚 Educational Games
+- **Learning Through Play:** Interactive games designed to make learning more engaging.
+- **Educational Challenges:** Activities that encourage problem-solving and knowledge retention.
+- **Entertainment Meets Education:** Combines traditional gameplay with educational concepts.
 
-## Learn More
+### 🌐 Gaming Platform
+- **Centralized Game Library:** Multiple games accessible from one website.
+- **Game Discovery:** Browse and explore different experiences.
+- **Web-Based Architecture:** Games run directly in the browser.
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Technology Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Next.js** – Full-stack React framework.
+- **React** – Component-based user interface development.
+- **JavaScript** – Interactive functionality and game logic.
+- **Git & GitHub** – Version control and project management.
+- **Vercel** – Deployment and hosting.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📸 Website Showcase
 
-## Deploy on Vercel
+*Screenshots and gameplay demonstrations coming soon.*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+<!-- Suggested screenshots:
+- Main landing page
+- Game selection interface
+- Casual game gameplay
+- Educational game gameplay
+-->
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 💡 Project Motivation
+
+Tiny Universe Games was created to bring together different interactive experiences into a single platform.
+
+The goal was to make browser-based games easily accessible while exploring how interactive web applications can be used for both entertainment and education.
+
+By developing multiple games within one website, the project also provided an opportunity to experiment with different gameplay mechanics, user interfaces, and interactive experiences.
+
+---
+
+**Developed independently using Next.js and React.**
